@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>НВТП AI - кабинет преподавателя</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Навигация">
+        <div class="brand">
+          <div class="brand-mark">НВ</div>
+          <div>
+            <p>НВТП AI</p>
+            <span>кабинет преподавателя</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <a href="#dashboard" class="nav-link active">Обзор</a>
+          <a href="#lesson-builder" class="nav-link">Конструктор урока</a>
+          <a href="#ai-assistant" class="nav-link">ИИ-помощник</a>
+          <a href="#journal" class="nav-link">Журнал</a>
+          <a href="#materials" class="nav-link">Материалы</a>
+        </nav>
+
+        <div class="sidebar-card">
+          <span class="status-dot"></span>
+          <div>
+            <strong>ИИ включен</strong>
+            <p>Работает локально и готов к API</p>
+          </div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">рабочее место преподавателя</p>
+            <h1>Помощник для ведения уроков НВТП</h1>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" id="printPlanBtn" title="Печать плана" aria-label="Печать плана">⌘</button>
+            <button class="primary-button" id="quickLessonBtn">Создать урок</button>
+          </div>
+        </header>
+
+        <section id="dashboard" class="dashboard-grid">
+          <article class="hero-panel">
+            <div class="hero-copy">
+              <p class="eyebrow">сегодня</p>
+              <h2>Планируйте занятие, ведите класс и проверяйте знания из одного окна</h2>
+              <p>
+                Сервис собирает структуру урока, цели, материалы, вопросы для проверки,
+                заметки по группе и краткий отчет после занятия.
+              </p>
+              <div class="hero-actions">
+                <button class="primary-button" data-prompt="Составь урок по строевой подготовке на 45 минут">План на 45 минут</button>
+                <button class="secondary-button" data-prompt="Создай быстрый тест по правилам безопасности на 10 вопросов">Тест по безопасности</button>
+              </div>
+            </div>
+            <div class="lesson-card-preview" aria-label="Пример плана урока">
+              <div class="preview-header">
+                <span>Урок 12</span>
+                <strong>Безопасность</strong>
+              </div>
+              <div class="timeline">
+                <span style="height: 62%"></span>
+                <span style="height: 86%"></span>
+                <span style="height: 48%"></span>
+                <span style="height: 74%"></span>
+              </div>
+              <ul>
+                <li>Вводная часть: 7 мин</li>
+                <li>Разбор темы: 18 мин</li>
+                <li>Практика: 15 мин</li>
+                <li>Рефлексия: 5 мин</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="metric-card">
+            <span>Уроков в банке</span>
+            <strong>36</strong>
+            <p>8 готовы к печати</p>
+          </article>
+          <article class="metric-card">
+            <span>Средний прогресс</span>
+            <strong>87%</strong>
+            <p>по текущему модулю</p>
+          </article>
+          <article class="metric-card">
+            <span>Проверить</span>
+            <strong>14</strong>
+            <p>ответов и заметок</p>
+          </article>
+        </section>
+
+        <section id="lesson-builder" class="two-column">
+          <article class="panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">конструктор</p>
+                <h2>Создать план урока</h2>
+              </div>
+              <button class="secondary-button small-button" id="clearBuilderBtn">Очистить</button>
+            </div>
+
+            <form class="lesson-form" id="lessonForm">
+              <label>
+                Тема урока
+                <input id="topicInput" type="text" value="Основы безопасности на занятиях НВТП" />
+              </label>
+              <div class="form-row">
+                <label>
+                  Длительность
+                  <select id="durationInput">
+                    <option value="45">45 минут</option>
+                    <option value="60">60 минут</option>
+                    <option value="90">90 минут</option>
+                  </select>
+                </label>
+                <label>
+                  Уровень группы
+                  <select id="levelInput">
+                    <option>начальный</option>
+                    <option>средний</option>
+                    <option>продвинутый</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                Цель занятия
+                <textarea id="goalInput" rows="3">Сформировать понимание правил безопасного поведения, дисциплины и ответственности на практических занятиях.</textarea>
+              </label>
+              <button class="primary-button" type="submit">Сгенерировать план</button>
+            </form>
+          </article>
+
+          <article class="panel output-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">готовый документ</p>
+                <h2>План занятия</h2>
+              </div>
+              <button class="secondary-button small-button" id="copyPlanBtn">Копировать</button>
+            </div>
+            <div id="lessonOutput" class="document-output"></div>
+          </article>
+        </section>
+
+        <section id="ai-assistant" class="two-column ai-layout">
+          <article class="panel chat-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">интеллектуальный помощник</p>
+                <h2>ИИ для подготовки и ведения урока</h2>
+              </div>
+              <span class="pill">безопасный учебный режим</span>
+            </div>
+
+            <div id="chatWindow" class="chat-window" aria-live="polite"></div>
+            <div class="prompt-row">
+              <button data-prompt="Сделай конспект урока по теме дисциплина и безопасность">Конспект</button>
+              <button data-prompt="Придумай 5 вопросов для устного опроса">Опрос</button>
+              <button data-prompt="Составь критерии оценивания практического задания">Критерии</button>
+            </div>
+            <div class="chat-composer">
+              <textarea id="userInput" rows="3" placeholder="Например: подготовь объяснение темы для слабой группы"></textarea>
+              <button id="sendButton" class="primary-button">Отправить</button>
+            </div>
+          </article>
+
+          <aside class="panel assistant-tools">
+            <p class="eyebrow">быстрые ИИ-действия</p>
+            <button data-tool="summary">Кратко объяснить тему</button>
+            <button data-tool="quiz">Создать тест</button>
+            <button data-tool="rubric">Сделать рубрикатор</button>
+            <button data-tool="homework">Домашнее задание</button>
+            <div class="note-box">
+              <strong>Подключение настоящего ИИ</strong>
+              <p>
+                Сейчас сайт работает даже без сервера. Если добавить backend route
+                <code>/api/ai-agent</code>, чат начнет отправлять запросы туда.
+              </p>
+            </div>
+          </aside>
+        </section>
+
+        <section id="journal" class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">контроль группы</p>
+              <h2>Журнал и задачи преподавателя</h2>
+            </div>
+            <button class="secondary-button small-button" id="addJournalRowBtn">Добавить запись</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ученик</th>
+                  <th>Тема</th>
+                  <th>Оценка</th>
+                  <th>Комментарий ИИ</th>
+                </tr>
+              </thead>
+              <tbody id="journalBody">
+                <tr>
+                  <td>Иванов С.</td>
+                  <td>Безопасность</td>
+                  <td>5</td>
+                  <td>Готов к усложненным заданиям</td>
+                </tr>
+                <tr>
+                  <td>Петрова А.</td>
+                  <td>Строевая подготовка</td>
+                  <td>4</td>
+                  <td>Нужна тренировка командного темпа</td>
+                </tr>
+                <tr>
+                  <td>Сидоров Д.</td>
+                  <td>Теория</td>
+                  <td>3</td>
+                  <td>Дать короткий повтор и мини-тест</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="materials" class="materials-grid">
+          <article class="panel material-card">
+            <span>01</span>
+            <h3>Банк конспектов</h3>
+            <p>Шаблоны целей, этапов занятия, рефлексии и домашнего задания.</p>
+          </article>
+          <article class="panel material-card">
+            <span>02</span>
+            <h3>Проверочные тесты</h3>
+            <p>Генерация вопросов, ключей ответов и критериев оценивания.</p>
+          </article>
+          <article class="panel material-card">
+            <span>03</span>
+            <h3>Методические заметки</h3>
+            <p>Подсказки для объяснения сложной темы простым языком.</p>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const apiUrl = '/api/ai-agent';
+      const chatWindow = document.getElementById('chatWindow');
+      const userInput = document.getElementById('userInput');
+      const sendButton = document.getElementById('sendButton');
+      const lessonOutput = document.getElementById('lessonOutput');
+      const lessonForm = document.getElementById('lessonForm');
+
+      const aiTemplates = {
+        summary: 'Объясни тему простыми словами: цель, ключевые понятия, пример для класса и вопрос на закрепление.',
+        quiz: 'Создай тест на 7 вопросов с вариантами ответов и ключом.',
+        rubric: 'Составь критерии оценивания: знание теории, дисциплина, выполнение задания, самоанализ.',
+        homework: 'Дай домашнее задание: повторение, мини-конспект и 3 вопроса для самопроверки.'
+      };
+
+      function escapeHtml(text) {
+        return text.replace(/[&<>"']/g, (char) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[char]));
+      }
+
+      function buildLessonPlan() {
+        const topic = document.getElementById('topicInput').value.trim() || 'Тема урока';
+        const duration = Number(document.getElementById('durationInput').value);
+        const level = document.getElementById('levelInput').value;
+        const goal = document.getElementById('goalInput').value.trim();
+        const intro = Math.max(5, Math.round(duration * 0.15));
+        const explain = Math.round(duration * 0.35);
+        const practice = Math.round(duration * 0.35);
+        const reflect = duration - intro - explain - practice;
+
+        return `Тема: ${topic}
+
+Цель: ${goal}
+Группа: ${level} уровень
+Длительность: ${duration} минут
+
+Ход урока:
+1. Организационный момент и постановка цели - ${intro} мин.
+2. Объяснение темы с примерами и вопросами классу - ${explain} мин.
+3. Практическая часть в безопасном учебном формате - ${practice} мин.
+4. Рефлексия, оценивание и домашнее задание - ${reflect} мин.
+
+Материалы:
+- презентация или краткий конспект;
+- карточки с вопросами;
+- лист наблюдения преподавателя;
+- критерии оценивания.
+
+Контроль:
+- устный опрос на 3-5 вопросов;
+- наблюдение за дисциплиной и участием;
+- короткий итоговый тест.
+
+Важно: не давать инструкций, которые могут привести к травмам или опасным действиям; все практические элементы проводить только в учебном и безопасном формате.`;
+      }
+
+      function renderPlan() {
+        lessonOutput.textContent = buildLessonPlan();
+      }
+
+      function detectIntent(text) {
+        const lower = text.toLowerCase();
+        if (lower.includes('тест') || lower.includes('вопрос')) return 'test';
+        if (lower.includes('оцен') || lower.includes('критер')) return 'rubric';
+        if (lower.includes('домаш') || lower.includes('задан')) return 'homework';
+        if (lower.includes('конспект') || lower.includes('план') || lower.includes('урок')) return 'lesson';
+        return 'summary';
+      }
+
+      function localAiReply(message) {
+        const intent = detectIntent(message);
+        const topic = message.replace(/\s+/g, ' ').trim();
+
+        if (intent === 'test') {
+          return `Тест по запросу: ${topic}
+
+1. Какова главная цель вводного инструктажа?
+А) ускорить занятие  Б) обеспечить понимание правил  В) заменить практику
+Ответ: Б
+
+2. Что делает преподаватель перед практической частью?
+А) проверяет готовность группы  Б) отменяет правила  В) не дает обратную связь
+Ответ: А
+
+3. Зачем нужна рефлексия в конце урока?
+Ответ: чтобы закрепить материал и увидеть, что требует повторения.
+
+Критерии: 5 - 90-100%, 4 - 70-89%, 3 - 50-69%, повторение - ниже 50%.`;
+        }
+
+        if (intent === 'rubric') {
+          return `Критерии оценивания:
+
+- Понимание темы: 0-3 балла.
+- Участие в обсуждении: 0-2 балла.
+- Соблюдение дисциплины и безопасности: 0-3 балла.
+- Ответы на контрольные вопросы: 0-2 балла.
+
+Итог: 9-10 баллов - отлично, 7-8 - хорошо, 5-6 - нужно повторить, ниже 5 - индивидуальная помощь.`;
+        }
+
+        if (intent === 'homework') {
+          return `Домашнее задание:
+
+1. Составить мини-конспект на 8-10 предложений.
+2. Выписать 5 ключевых правил по теме.
+3. Ответить на вопросы: что было главным, где возможны ошибки, как их избежать?
+4. Подготовить один вопрос для обсуждения на следующем уроке.`;
+        }
+
+        if (intent === 'lesson') {
+          return buildLessonPlan();
+        }
+
+        return `Краткое объяснение:
+
+Начните с цели урока и связи темы с реальной учебной ситуацией. Затем дайте 3 ключевых понятия, покажите безопасный пример, задайте классу проверочный вопрос и завершите короткой рефлексией.
+
+Формула занятия: цель -> объяснение -> практика без риска -> проверка -> вывод.`;
+      }
+
+      async function requestAgentReply(message) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              message,
+              system: 'Ты безопасный ИИ-помощник преподавателя НВТП. Помогай с уроками, тестами, планами и оцениванием. Не давай опасных инструкций.'
+            })
+          });
+
+          if (!response.ok) throw new Error(`API ${response.status}`);
+          const data = await response.json();
+          return data.reply || data.message || localAiReply(message);
+        } catch (error) {
+          return localAiReply(message);
+        }
+      }
+
+      function addMessage(role, text) {
+        const message = document.createElement('div');
+        message.className = `chat-message ${role}`;
+        message.innerHTML = `<strong>${role === 'user' ? 'Вы' : 'ИИ НВТП'}</strong><p>${escapeHtml(text).replace(/\n/g, '<br />')}</p>`;
+        chatWindow.appendChild(message);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+      }
+
+      async function sendMessage(text) {
+        const message = text || userInput.value.trim();
+        if (!message) return;
+
+        addMessage('user', message);
+        userInput.value = '';
+
+        const loader = document.createElement('div');
+        loader.className = 'chat-message ai loading';
+        loader.innerHTML = '<strong>ИИ НВТП</strong><p>Думаю над ответом...</p>';
+        chatWindow.appendChild(loader);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+
+        const reply = await requestAgentReply(message);
+        loader.remove();
+        addMessage('ai', reply);
+      }
+
+      lessonForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        renderPlan();
+      });
+
+      sendButton.addEventListener('click', () => sendMessage());
+      userInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && !event.shiftKey) {
+          event.preventDefault();
+          sendMessage();
+        }
+      });
+
+      document.querySelectorAll('[data-prompt]').forEach((button) => {
+        button.addEventListener('click', () => sendMessage(button.dataset.prompt));
+      });
+
+      document.querySelectorAll('[data-tool]').forEach((button) => {
+        button.addEventListener('click', () => sendMessage(aiTemplates[button.dataset.tool]));
+      });
+
+      document.getElementById('copyPlanBtn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(lessonOutput.textContent);
+        } catch (error) {
+          const range = document.createRange();
+          range.selectNodeContents(lessonOutput);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+      });
+
+      document.getElementById('printPlanBtn').addEventListener('click', () => window.print());
+      document.getElementById('quickLessonBtn').addEventListener('click', () => {
+        document.getElementById('lesson-builder').scrollIntoView({ behavior: 'smooth' });
+        renderPlan();
+      });
+
+      document.getElementById('clearBuilderBtn').addEventListener('click', () => {
+        lessonForm.reset();
+        renderPlan();
+      });
+
+      document.getElementById('addJournalRowBtn').addEventListener('click', () => {
+        const row = document.createElement('tr');
+        row.innerHTML = '<td>Новая запись</td><td>Тема урока</td><td>-</td><td>ИИ предложит повторение после оценки</td>';
+        document.getElementById('journalBody').prepend(row);
+      });
+
+      renderPlan();
+      addMessage('ai', 'Здравствуйте! Я помогу подготовить урок, тест, критерии оценивания, домашнее задание или короткое объяснение темы.');
+    </script>
+  </body>
+</html>
